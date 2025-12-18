@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For You ❤️</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff5f8;
+      text-align: center;
+      margin: 60px 20px;
+      overflow-x: hidden;
+    }
+
+    .page {
+      max-width: 600px;
+      margin: auto;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(0);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      position: absolute;
+      left: 0;
+      right: 0;
+    }
+
+    .page.active {
+      opacity: 1;
+      pointer-events: auto;
+      position: relative;
+      transform: translateX(0);
+    }
+
+    .page.enter-right {
+      transform: translateX(40px);
+    }
+
+    .page.enter-left {
+      transform: translateX(-40px);
+    }
+
+    img {
+      display: block;
+      margin: 20px auto;
+      border-radius: 12px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- PAGE 1: PASSWORD -->
+<div class="page active" id="page1">
+  <h2>Enter the password 🎄</h2>
+  <p>(something special to us)</p>
+  <input type="password" id="password">
+  <br><br>
+  <button onclick="checkPassword()">Enter</button>
+  <p id="error" style="color:red;"></p>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h1>Merry Christmas ❤️</h1>
+  <p>
+    I wanted to make something just for you.
+    Something simple, but made with intention.
+  </p>
+  <button onclick="next(3)">Next →</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <p>
+    I’m really grateful that I met you.
+    Our conversations, our calls, and our time together
+    mean more to me than I usually say.
+  </p>
+
+  <img src="img1.jpg" width="300">
+
+  <button onclick="back(2)">← Back</button>
+  <button onclick="next(4)">Next →</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+  <p>
+    I know we’re not in the same place,
+    and sometimes the distance feels hard.
+    But even with that, what we have feels real to me.
+  </p>
+
+  <img src="img2.jpg" width="300">
+
+  <button onclick="back(3)">← Back</button>
+  <button onclick="next(5)">Next →</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+  <p>
+    I know this isn’t something big or complicated,
+    but I wanted to put in the effort
+    to make something myself for you.
+  </p>
+
+  <p>
+    This is me saying you matter to me.
+  </p>
+
+  <img src="img3.jpg" width="280">
+
+  <button onclick="back(4)">← Back</button>
+  <button onclick="next(6)">Next →</button>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page" id="page6">
+  <p>
+    I really believe this is only the beginning for us.
+    I can’t wait for the day I get to say all of this in person.
+  </p>
+
+  <p>
+    Until then, this is my Christmas gift to you ❤️
+  </p>
+
+  <button onclick="back(5)">← Back</button>
+</div>
+
+<script>
+  function checkPassword() {
+    if (document.getElementById("password").value === "yourpassword") {
+      showPage(2, "right");
+    } else {
+      document.getElementById("error").textContent = "Try again 💭";
+    }
+  }
+
+  function showPage(num, dir) {
+    const pages = document.querySelectorAll(".page");
+
+    pages.forEach(p => {
+      p.classList.remove("active", "enter-right", "enter-left");
+    });
+
+    const page = document.getElementById("page" + num);
+
+    if (dir === "right") {
+      page.classList.add("enter-right");
+    } else {
+      page.classList.add("enter-left");
+    }
+
+    // force browser reflow
+    page.offsetHeight;
+
+    page.classList.add("active");
+  }
+
+  function next(num) {
+    showPage(num, "right");
+  }
+
+  function back(num) {
+    showPage(num, "left");
+  }
+</script>
+
+</body>
+</html>
